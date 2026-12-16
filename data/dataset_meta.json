@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "num_cvs": 420,
+  "num_jds": 7,
+  "num_feedback": 400,
+  "num_skill_pairs": 120,
+  "job_families": [
+    "Data Science",
+    "Software Engineering",
+    "DevOps & Cloud",
+    "Cybersecurity",
+    "Product Management",
+    "Data Engineering",
+    "Frontend & UI/UX"
+  ]
+}

@@ -1,0 +1,1498 @@
+{
+  "seed": 42,
+  "c1_stats": {
+    "num_cvs": 420,
+    "num_jds": 7,
+    "num_pairs_total": 2940,
+    "vocab_size": 721,
+    "avg_cv_tokens": 80.55238095238096,
+    "avg_jd_tokens": 172.57142857142858,
+    "positive_rate_total": 0.14285714285714285,
+    "train_pairs": 1764,
+    "val_pairs": 588,
+    "test_pairs": 588,
+    "train_pos_rate": 0.14285714285714285,
+    "val_pos_rate": 0.14285714285714285,
+    "test_pos_rate": 0.14285714285714285
+  },
+  "c2_best_w2v": "sg_d100_w5_tfidf",
+  "c2_downstream_val": {
+    "cbow_d50_w3_mean": {
+      "P@5": 1.0,
+      "P@10": 1.0,
+      "R@5": 0.41666666666666663,
+      "R@10": 0.8333333333333333,
+      "MAP": 1.0,
+      "NDCG@10": 1.0,
+      "MRR": 1.0,
+      "cv_oov_rate": 0.0,
+      "jd_oov_rate": 0.3029801324503311
+    },
+    "cbow_d50_w3_tfidf": {
+      "P@5": 1.0,
+      "P@10": 1.0,
+      "R@5": 0.41666666666666663,
+      "R@10": 0.8333333333333333,
+      "MAP": 1.0,
+      "NDCG@10": 1.0,
+      "MRR": 1.0,
+      "cv_oov_rate": 0.0,
+      "jd_oov_rate": 0.3029801324503311
+    },
+    "cbow_d100_w5_mean": {
+      "P@5": 1.0,
+      "P@10": 1.0,
+      "R@5": 0.41666666666666663,
+      "R@10": 0.8333333333333333,
+      "MAP": 1.0,
+      "NDCG@10": 1.0,
+      "MRR": 1.0,
+      "cv_oov_rate": 0.0,
+      "jd_oov_rate": 0.3029801324503311
+    },
+    "cbow_d100_w5_tfidf": {
+      "P@5": 1.0,
+      "P@10": 1.0,
+      "R@5": 0.41666666666666663,
+      "R@10": 0.8333333333333333,
+      "MAP": 1.0,
+      "NDCG@10": 1.0,
+      "MRR": 1.0,
+      "cv_oov_rate": 0.0,
+      "jd_oov_rate": 0.3029801324503311
+    },
+    "sg_d50_w3_mean": {
+      "P@5": 1.0,
+      "P@10": 1.0,
+      "R@5": 0.41666666666666663,
+      "R@10": 0.8333333333333333,
+      "MAP": 1.0,
+      "NDCG@10": 1.0,
+      "MRR": 1.0,
+      "cv_oov_rate": 0.0,
+      "jd_oov_rate": 0.3029801324503311
+    },
+    "sg_d50_w3_tfidf": {
+      "P@5": 1.0,
+      "P@10": 1.0,
+      "R@5": 0.41666666666666663,
+      "R@10": 0.8333333333333333,
+      "MAP": 1.0,
+      "NDCG@10": 1.0,
+      "MRR": 1.0,
+      "cv_oov_rate": 0.0,
+      "jd_oov_rate": 0.3029801324503311
+    },
+    "sg_d100_w5_mean": {
+      "P@5": 1.0,
+      "P@10": 1.0,
+      "R@5": 0.41666666666666663,
+      "R@10": 0.8333333333333333,
+      "MAP": 1.0,
+      "NDCG@10": 1.0,
+      "MRR": 1.0,
+      "cv_oov_rate": 0.0,
+      "jd_oov_rate": 0.3029801324503311
+    },
+    "sg_d100_w5_tfidf": {
+      "P@5": 1.0,
+      "P@10": 1.0,
+      "R@5": 0.41666666666666663,
+      "R@10": 0.8333333333333333,
+      "MAP": 1.0,
+      "NDCG@10": 1.0,
+      "MRR": 1.0,
+      "cv_oov_rate": 0.0,
+      "jd_oov_rate": 0.3029801324503311
+    },
+    "sg_d100_w3_mean": {
+      "P@5": 1.0,
+      "P@10": 1.0,
+      "R@5": 0.41666666666666663,
+      "R@10": 0.8333333333333333,
+      "MAP": 1.0,
+      "NDCG@10": 1.0,
+      "MRR": 1.0,
+      "cv_oov_rate": 0.0,
+      "jd_oov_rate": 0.3029801324503311
+    },
+    "sg_d100_w3_tfidf": {
+      "P@5": 1.0,
+      "P@10": 1.0,
+      "R@5": 0.41666666666666663,
+      "R@10": 0.8333333333333333,
+      "MAP": 1.0,
+      "NDCG@10": 1.0,
+      "MRR": 1.0,
+      "cv_oov_rate": 0.0,
+      "jd_oov_rate": 0.3029801324503311
+    }
+  },
+  "c2_nn_checks": {
+    "cbow_d50_w3": {
+      "python": [
+        [
+          "aws",
+          0.8857
+        ],
+        [
+          "docker",
+          0.8571
+        ],
+        [
+          "scala",
+          0.8542
+        ],
+        [
+          "ck",
+          0.8047
+        ],
+        [
+          "keras",
+          0.8013
+        ]
+      ],
+      "sql": [
+        [
+          "mysql",
+          0.828
+        ],
+        [
+          "postgresql",
+          0.7639
+        ],
+        [
+          "python3",
+          0.7431
+        ],
+        [
+          "jupyter",
+          0.7319
+        ],
+        [
+          "adoption",
+          0.7099
+        ]
+      ],
+      "kubernetes": [
+        [
+          "cluster",
+          0.7492
+        ],
+        [
+          "bash",
+          0.7352
+        ],
+        [
+          "aws",
+          0.7156
+        ],
+        [
+          "k8s",
+          0.7152
+        ],
+        [
+          "gcp",
+          0.7123
+        ]
+      ],
+      "agile": [
+        [
+          "prd",
+          0.9569
+        ],
+        [
+          "kpis",
+          0.9515
+        ],
+        [
+          "scrum",
+          0.9422
+        ],
+        [
+          "prioritization",
+          0.9204
+        ],
+        [
+          "research",
+          0.9113
+        ]
+      ]
+    },
+    "cbow_d100_w5": {
+      "python": [
+        [
+          "aws",
+          0.8479
+        ],
+        [
+          "docker",
+          0.8455
+        ],
+        [
+          "ck",
+          0.8356
+        ],
+        [
+          "linux",
+          0.8199
+        ],
+        [
+          "att",
+          0.7948
+        ]
+      ],
+      "sql": [
+        [
+          "mysql",
+          0.8416
+        ],
+        [
+          "postgresql",
+          0.766
+        ],
+        [
+          "python3",
+          0.7497
+        ],
+        [
+          "jupyter",
+          0.732
+        ],
+        [
+          "numpy",
+          0.6885
+        ]
+      ],
+      "kubernetes": [
+        [
+          "manage",
+          0.7202
+        ],
+        [
+          "gcp",
+          0.7162
+        ],
+        [
+          "jenkins",
+          0.6886
+        ],
+        [
+          "go",
+          0.6867
+        ],
+        [
+          "vault",
+          0.6853
+        ]
+      ],
+      "agile": [
+        [
+          "prioritization",
+          0.9612
+        ],
+        [
+          "kpis",
+          0.9523
+        ],
+        [
+          "prd",
+          0.952
+        ],
+        [
+          "scrum",
+          0.9458
+        ],
+        [
+          "research",
+          0.9342
+        ]
+      ]
+    },
+    "sg_d50_w3": {
+      "python": [
+        [
+          "aws",
+          0.7574
+        ],
+        [
+          "python3",
+          0.7429
+        ],
+        [
+          "docker",
+          0.7306
+        ],
+        [
+          "postgresql",
+          0.73
+        ],
+        [
+          "skill",
+          0.7206
+        ]
+      ],
+      "sql": [
+        [
+          "mysql",
+          0.6434
+        ],
+        [
+          "postgresql",
+          0.6323
+        ],
+        [
+          "python3",
+          0.612
+        ],
+        [
+          "okrs",
+          0.5909
+        ],
+        [
+          "agile",
+          0.5674
+        ]
+      ],
+      "kubernetes": [
+        [
+          "cluster",
+          0.768
+        ],
+        [
+          "auto-scal",
+          0.6966
+        ],
+        [
+          "gcp",
+          0.6857
+        ],
+        [
+          "cd",
+          0.6823
+        ],
+        [
+          "manage",
+          0.6798
+        ]
+      ],
+      "agile": [
+        [
+          "prioritization",
+          0.9615
+        ],
+        [
+          "research",
+          0.9545
+        ],
+        [
+          "prd",
+          0.9497
+        ],
+        [
+          "scrum",
+          0.945
+        ],
+        [
+          "kpis",
+          0.9311
+        ]
+      ]
+    },
+    "sg_d100_w5": {
+      "python": [
+        [
+          "docker",
+          0.7176
+        ],
+        [
+          "aws",
+          0.7087
+        ],
+        [
+          "postgresql",
+          0.6863
+        ],
+        [
+          "python3",
+          0.6787
+        ],
+        [
+          "att",
+          0.6703
+        ]
+      ],
+      "sql": [
+        [
+          "mysql",
+          0.6155
+        ],
+        [
+          "postgresql",
+          0.5858
+        ],
+        [
+          "query",
+          0.5533
+        ],
+        [
+          "python3",
+          0.5309
+        ],
+        [
+          "agile",
+          0.5308
+        ]
+      ],
+      "kubernetes": [
+        [
+          "cluster",
+          0.7083
+        ],
+        [
+          "auto-scal",
+          0.6646
+        ],
+        [
+          "manage",
+          0.6334
+        ],
+        [
+          "go",
+          0.6325
+        ],
+        [
+          "cd",
+          0.6241
+        ]
+      ],
+      "agile": [
+        [
+          "research",
+          0.9463
+        ],
+        [
+          "prioritization",
+          0.9398
+        ],
+        [
+          "prd",
+          0.933
+        ],
+        [
+          "scrum",
+          0.9137
+        ],
+        [
+          "kpis",
+          0.8987
+        ]
+      ]
+    },
+    "sg_d100_w3": {
+      "python": [
+        [
+          "aws",
+          0.7471
+        ],
+        [
+          "python3",
+          0.7354
+        ],
+        [
+          "postgresql",
+          0.7239
+        ],
+        [
+          "docker",
+          0.7113
+        ],
+        [
+          "att",
+          0.6896
+        ]
+      ],
+      "sql": [
+        [
+          "mysql",
+          0.62
+        ],
+        [
+          "okrs",
+          0.5998
+        ],
+        [
+          "postgresql",
+          0.5951
+        ],
+        [
+          "agile",
+          0.5689
+        ],
+        [
+          "python3",
+          0.5661
+        ]
+      ],
+      "kubernetes": [
+        [
+          "cluster",
+          0.7505
+        ],
+        [
+          "auto-scal",
+          0.6891
+        ],
+        [
+          "manage",
+          0.6746
+        ],
+        [
+          "cd",
+          0.671
+        ],
+        [
+          "gcp",
+          0.6663
+        ]
+      ],
+      "agile": [
+        [
+          "research",
+          0.955
+        ],
+        [
+          "prioritization",
+          0.9547
+        ],
+        [
+          "prd",
+          0.9416
+        ],
+        [
+          "scrum",
+          0.936
+        ],
+        [
+          "kpis",
+          0.9307
+        ]
+      ]
+    }
+  },
+  "c3_skill_eval": {
+    "levenshtein_only": {
+      "precision": 1.0,
+      "recall": 0.43333333333333335,
+      "f1": 0.6046511627906976,
+      "tp": 26,
+      "fp": 0,
+      "fn": 34,
+      "tn": 60
+    },
+    "trigram_jaccard_only": {
+      "precision": 1.0,
+      "recall": 0.4166666666666667,
+      "f1": 0.5882352941176471,
+      "tp": 25,
+      "fp": 0,
+      "fn": 35,
+      "tn": 60
+    },
+    "token_set_only": {
+      "precision": 0.9375,
+      "recall": 0.25,
+      "f1": 0.39473684210526316,
+      "tp": 15,
+      "fp": 1,
+      "fn": 45,
+      "tn": 59
+    },
+    "hybrid_canonical_matcher": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 60,
+      "fp": 0,
+      "fn": 0,
+      "tn": 60
+    },
+    "hybrid_failures": [],
+    "levenshtein_sample_failures": [
+      {
+        "skill_a": "Python",
+        "skill_b": "Py",
+        "label": 1,
+        "category": "abbreviation",
+        "lev_pred": 0,
+        "tri_pred": 0,
+        "hybrid_pred": 1,
+        "hybrid_reason": "canonical_exact"
+      },
+      {
+        "skill_a": "Python3",
+        "skill_b": "Py",
+        "label": 1,
+        "category": "abbreviation",
+        "lev_pred": 0,
+        "tri_pred": 0,
+        "hybrid_pred": 1,
+        "hybrid_reason": "canonical_exact"
+      },
+      {
+        "skill_a": "scikit-learn",
+        "skill_b": "sklearn",
+        "label": 1,
+        "category": "abbreviation",
+        "lev_pred": 0,
+        "tri_pred": 0,
+        "hybrid_pred": 1,
+        "hybrid_reason": "canonical_exact"
+      },
+      {
+        "skill_a": "scikit learn",
+        "skill_b": "sklearn",
+        "label": 1,
+        "category": "abbreviation",
+        "lev_pred": 0,
+        "tri_pred": 0,
+        "hybrid_pred": 1,
+        "hybrid_reason": "canonical_exact"
+      },
+      {
+        "skill_a": "SQL",
+        "skill_b": "MySQL",
+        "label": 1,
+        "category": "dialect_variant",
+        "lev_pred": 0,
+        "tri_pred": 0,
+        "hybrid_pred": 1,
+        "hybrid_reason": "canonical_exact"
+      },
+      {
+        "skill_a": "SQL",
+        "skill_b": "PostgreSQL",
+        "label": 1,
+        "category": "dialect_variant",
+        "lev_pred": 0,
+        "tri_pred": 0,
+        "hybrid_pred": 1,
+        "hybrid_reason": "canonical_exact"
+      },
+      {
+        "skill_a": "JavaScript",
+        "skill_b": "JS",
+        "label": 1,
+        "category": "abbreviation",
+        "lev_pred": 0,
+        "tri_pred": 0,
+        "hybrid_pred": 1,
+        "hybrid_reason": "canonical_exact"
+      },
+      {
+        "skill_a": "TypeScript",
+        "skill_b": "TS",
+        "label": 1,
+        "category": "abbreviation",
+        "lev_pred": 0,
+        "tri_pred": 0,
+        "hybrid_pred": 1,
+        "hybrid_reason": "canonical_exact"
+      },
+      {
+        "skill_a": "Kubernetes",
+        "skill_b": "K8s",
+        "label": 1,
+        "category": "abbreviation",
+        "lev_pred": 0,
+        "tri_pred": 0,
+        "hybrid_pred": 1,
+        "hybrid_reason": "canonical_exact"
+      },
+      {
+        "skill_a": "TensorFlow",
+        "skill_b": "TF",
+        "label": 1,
+        "category": "abbreviation",
+        "lev_pred": 0,
+        "tri_pred": 0,
+        "hybrid_pred": 1,
+        "hybrid_reason": "canonical_exact"
+      }
+    ]
+  },
+  "c4_best_alpha": 0.6,
+  "c4_fusion_curve": [
+    {
+      "P@5": 1.0,
+      "P@10": 0.9857142857142858,
+      "R@5": 0.41666666666666663,
+      "R@10": 0.8214285714285714,
+      "MAP": 0.9868145743145743,
+      "NDCG@10": 0.9909113159715783,
+      "MRR": 1.0,
+      "alpha": 0.0
+    },
+    {
+      "P@5": 1.0,
+      "P@10": 1.0,
+      "R@5": 0.41666666666666663,
+      "R@10": 0.8333333333333333,
+      "MAP": 0.9951159951159951,
+      "NDCG@10": 1.0,
+      "MRR": 1.0,
+      "alpha": 0.1
+    },
+    {
+      "P@5": 1.0,
+      "P@10": 1.0,
+      "R@5": 0.41666666666666663,
+      "R@10": 0.8333333333333333,
+      "MAP": 0.9951159951159951,
+      "NDCG@10": 1.0,
+      "MRR": 1.0,
+      "alpha": 0.2
+    },
+    {
+      "P@5": 1.0,
+      "P@10": 1.0,
+      "R@5": 0.41666666666666663,
+      "R@10": 0.8333333333333333,
+      "MAP": 0.9951159951159951,
+      "NDCG@10": 1.0,
+      "MRR": 1.0,
+      "alpha": 0.3
+    },
+    {
+      "P@5": 1.0,
+      "P@10": 1.0,
+      "R@5": 0.41666666666666663,
+      "R@10": 0.8333333333333333,
+      "MAP": 0.9981684981684982,
+      "NDCG@10": 1.0,
+      "MRR": 1.0,
+      "alpha": 0.4
+    },
+    {
+      "P@5": 1.0,
+      "P@10": 1.0,
+      "R@5": 0.41666666666666663,
+      "R@10": 0.8333333333333333,
+      "MAP": 0.9981684981684982,
+      "NDCG@10": 1.0,
+      "MRR": 1.0,
+      "alpha": 0.5
+    },
+    {
+      "P@5": 1.0,
+      "P@10": 1.0,
+      "R@5": 0.41666666666666663,
+      "R@10": 0.8333333333333333,
+      "MAP": 0.9990842490842491,
+      "NDCG@10": 1.0,
+      "MRR": 1.0,
+      "alpha": 0.6
+    },
+    {
+      "P@5": 1.0,
+      "P@10": 1.0,
+      "R@5": 0.41666666666666663,
+      "R@10": 0.8333333333333333,
+      "MAP": 0.9990842490842491,
+      "NDCG@10": 1.0,
+      "MRR": 1.0,
+      "alpha": 0.7
+    },
+    {
+      "P@5": 1.0,
+      "P@10": 1.0,
+      "R@5": 0.41666666666666663,
+      "R@10": 0.8333333333333333,
+      "MAP": 0.9990842490842491,
+      "NDCG@10": 1.0,
+      "MRR": 1.0,
+      "alpha": 0.8
+    },
+    {
+      "P@5": 1.0,
+      "P@10": 1.0,
+      "R@5": 0.41666666666666663,
+      "R@10": 0.8333333333333333,
+      "MAP": 0.9990842490842491,
+      "NDCG@10": 1.0,
+      "MRR": 1.0,
+      "alpha": 0.9
+    },
+    {
+      "P@5": 1.0,
+      "P@10": 1.0,
+      "R@5": 0.41666666666666663,
+      "R@10": 0.8333333333333333,
+      "MAP": 0.9990842490842491,
+      "NDCG@10": 1.0,
+      "MRR": 1.0,
+      "alpha": 1.0
+    }
+  ],
+  "c4_test_comparison": {
+    "TF-IDF only": {
+      "P@5": 1.0,
+      "P@10": 1.0,
+      "R@5": 0.41666666666666663,
+      "R@10": 0.8333333333333333,
+      "MAP": 1.0,
+      "NDCG@10": 1.0,
+      "MRR": 1.0
+    },
+    "W2V (mean)": {
+      "P@5": 1.0,
+      "P@10": 1.0,
+      "R@5": 0.41666666666666663,
+      "R@10": 0.8333333333333333,
+      "MAP": 1.0,
+      "NDCG@10": 1.0,
+      "MRR": 1.0
+    },
+    "W2V (TF-IDF wt)": {
+      "P@5": 1.0,
+      "P@10": 1.0,
+      "R@5": 0.41666666666666663,
+      "R@10": 0.8333333333333333,
+      "MAP": 1.0,
+      "NDCG@10": 1.0,
+      "MRR": 1.0
+    },
+    "Skill-match only": {
+      "P@5": 1.0,
+      "P@10": 0.9714285714285714,
+      "R@5": 0.41666666666666663,
+      "R@10": 0.8095238095238095,
+      "MAP": 0.9833289036705187,
+      "NDCG@10": 0.9814464269066656,
+      "MRR": 1.0
+    },
+    "Fused (a=0.6)": {
+      "P@5": 1.0,
+      "P@10": 1.0,
+      "R@5": 0.41666666666666663,
+      "R@10": 0.8333333333333333,
+      "MAP": 0.9967032967032967,
+      "NDCG@10": 1.0,
+      "MRR": 1.0
+    }
+  },
+  "c4_error_analysis": {
+    "JD_01": [
+      {
+        "rank": 1,
+        "candidate_id": "CAND_0009",
+        "cv_family": "Data Science",
+        "jd_family": "Data Science",
+        "label": 1,
+        "final_score": 0.3579,
+        "sem_score": 0.1202,
+        "skill_score": 0.7143,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 2,
+        "candidate_id": "CAND_0048",
+        "cv_family": "Data Science",
+        "jd_family": "Data Science",
+        "label": 1,
+        "final_score": 0.3451,
+        "sem_score": 0.1466,
+        "skill_score": 0.6429,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 3,
+        "candidate_id": "CAND_0003",
+        "cv_family": "Data Science",
+        "jd_family": "Data Science",
+        "label": 1,
+        "final_score": 0.29,
+        "sem_score": 0.15,
+        "skill_score": 0.5,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 4,
+        "candidate_id": "CAND_0007",
+        "cv_family": "Data Science",
+        "jd_family": "Data Science",
+        "label": 1,
+        "final_score": 0.2845,
+        "sem_score": 0.1409,
+        "skill_score": 0.5,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 5,
+        "candidate_id": "CAND_0008",
+        "cv_family": "Data Science",
+        "jd_family": "Data Science",
+        "label": 1,
+        "final_score": 0.2693,
+        "sem_score": 0.1156,
+        "skill_score": 0.5,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 6,
+        "candidate_id": "CAND_0041",
+        "cv_family": "Data Science",
+        "jd_family": "Data Science",
+        "label": 1,
+        "final_score": 0.2645,
+        "sem_score": 0.1075,
+        "skill_score": 0.5,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 7,
+        "candidate_id": "CAND_0044",
+        "cv_family": "Data Science",
+        "jd_family": "Data Science",
+        "label": 1,
+        "final_score": 0.2578,
+        "sem_score": 0.144,
+        "skill_score": 0.4286,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 8,
+        "candidate_id": "CAND_0042",
+        "cv_family": "Data Science",
+        "jd_family": "Data Science",
+        "label": 1,
+        "final_score": 0.256,
+        "sem_score": 0.1409,
+        "skill_score": 0.4286,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 9,
+        "candidate_id": "CAND_0023",
+        "cv_family": "Data Science",
+        "jd_family": "Data Science",
+        "label": 1,
+        "final_score": 0.2543,
+        "sem_score": 0.1381,
+        "skill_score": 0.4286,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 10,
+        "candidate_id": "CAND_0043",
+        "cv_family": "Data Science",
+        "jd_family": "Data Science",
+        "label": 1,
+        "final_score": 0.2498,
+        "sem_score": 0.1306,
+        "skill_score": 0.4286,
+        "cause": "correct_match"
+      }
+    ],
+    "JD_06": [
+      {
+        "rank": 1,
+        "candidate_id": "CAND_0331",
+        "cv_family": "Data Engineering",
+        "jd_family": "Data Engineering",
+        "label": 1,
+        "final_score": 0.4095,
+        "sem_score": 0.1936,
+        "skill_score": 0.7333,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 2,
+        "candidate_id": "CAND_0335",
+        "cv_family": "Data Engineering",
+        "jd_family": "Data Engineering",
+        "label": 1,
+        "final_score": 0.4021,
+        "sem_score": 0.1813,
+        "skill_score": 0.7333,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 3,
+        "candidate_id": "CAND_0334",
+        "cv_family": "Data Engineering",
+        "jd_family": "Data Engineering",
+        "label": 1,
+        "final_score": 0.3716,
+        "sem_score": 0.1304,
+        "skill_score": 0.7333,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 4,
+        "candidate_id": "CAND_0352",
+        "cv_family": "Data Engineering",
+        "jd_family": "Data Engineering",
+        "label": 1,
+        "final_score": 0.3476,
+        "sem_score": 0.1794,
+        "skill_score": 0.6,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 5,
+        "candidate_id": "CAND_0315",
+        "cv_family": "Data Engineering",
+        "jd_family": "Data Engineering",
+        "label": 1,
+        "final_score": 0.3407,
+        "sem_score": 0.1679,
+        "skill_score": 0.6,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 6,
+        "candidate_id": "CAND_0355",
+        "cv_family": "Data Engineering",
+        "jd_family": "Data Engineering",
+        "label": 1,
+        "final_score": 0.3364,
+        "sem_score": 0.1607,
+        "skill_score": 0.6,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 7,
+        "candidate_id": "CAND_0304",
+        "cv_family": "Data Engineering",
+        "jd_family": "Data Engineering",
+        "label": 1,
+        "final_score": 0.3363,
+        "sem_score": 0.116,
+        "skill_score": 0.6667,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 8,
+        "candidate_id": "CAND_0347",
+        "cv_family": "Data Engineering",
+        "jd_family": "Data Engineering",
+        "label": 1,
+        "final_score": 0.3141,
+        "sem_score": 0.1235,
+        "skill_score": 0.6,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 9,
+        "candidate_id": "CAND_0306",
+        "cv_family": "Data Engineering",
+        "jd_family": "Data Engineering",
+        "label": 1,
+        "final_score": 0.2849,
+        "sem_score": 0.2082,
+        "skill_score": 0.4,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 10,
+        "candidate_id": "CAND_0353",
+        "cv_family": "Data Engineering",
+        "jd_family": "Data Engineering",
+        "label": 1,
+        "final_score": 0.2632,
+        "sem_score": 0.1276,
+        "skill_score": 0.4667,
+        "cause": "correct_match"
+      }
+    ]
+  },
+  "c4_skill_only_error_analysis": {
+    "JD_01": [
+      {
+        "rank": 1,
+        "candidate_id": "CAND_0009",
+        "cv_family": "Data Science",
+        "jd_family": "Data Science",
+        "label": 1,
+        "final_score": 0.7143,
+        "sem_score": 0.1202,
+        "skill_score": 0.7143,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 2,
+        "candidate_id": "CAND_0048",
+        "cv_family": "Data Science",
+        "jd_family": "Data Science",
+        "label": 1,
+        "final_score": 0.6429,
+        "sem_score": 0.1466,
+        "skill_score": 0.6429,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 3,
+        "candidate_id": "CAND_0003",
+        "cv_family": "Data Science",
+        "jd_family": "Data Science",
+        "label": 1,
+        "final_score": 0.5,
+        "sem_score": 0.15,
+        "skill_score": 0.5,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 4,
+        "candidate_id": "CAND_0041",
+        "cv_family": "Data Science",
+        "jd_family": "Data Science",
+        "label": 1,
+        "final_score": 0.5,
+        "sem_score": 0.1075,
+        "skill_score": 0.5,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 5,
+        "candidate_id": "CAND_0007",
+        "cv_family": "Data Science",
+        "jd_family": "Data Science",
+        "label": 1,
+        "final_score": 0.5,
+        "sem_score": 0.1409,
+        "skill_score": 0.5,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 6,
+        "candidate_id": "CAND_0008",
+        "cv_family": "Data Science",
+        "jd_family": "Data Science",
+        "label": 1,
+        "final_score": 0.5,
+        "sem_score": 0.1156,
+        "skill_score": 0.5,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 7,
+        "candidate_id": "CAND_0023",
+        "cv_family": "Data Science",
+        "jd_family": "Data Science",
+        "label": 1,
+        "final_score": 0.4286,
+        "sem_score": 0.1381,
+        "skill_score": 0.4286,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 8,
+        "candidate_id": "CAND_0042",
+        "cv_family": "Data Science",
+        "jd_family": "Data Science",
+        "label": 1,
+        "final_score": 0.4286,
+        "sem_score": 0.1409,
+        "skill_score": 0.4286,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 9,
+        "candidate_id": "CAND_0044",
+        "cv_family": "Data Science",
+        "jd_family": "Data Science",
+        "label": 1,
+        "final_score": 0.4286,
+        "sem_score": 0.144,
+        "skill_score": 0.4286,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 10,
+        "candidate_id": "CAND_0052",
+        "cv_family": "Data Science",
+        "jd_family": "Data Science",
+        "label": 1,
+        "final_score": 0.4286,
+        "sem_score": 0.1275,
+        "skill_score": 0.4286,
+        "cause": "correct_match"
+      }
+    ],
+    "JD_06": [
+      {
+        "rank": 1,
+        "candidate_id": "CAND_0331",
+        "cv_family": "Data Engineering",
+        "jd_family": "Data Engineering",
+        "label": 1,
+        "final_score": 0.7333,
+        "sem_score": 0.1936,
+        "skill_score": 0.7333,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 2,
+        "candidate_id": "CAND_0334",
+        "cv_family": "Data Engineering",
+        "jd_family": "Data Engineering",
+        "label": 1,
+        "final_score": 0.7333,
+        "sem_score": 0.1304,
+        "skill_score": 0.7333,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 3,
+        "candidate_id": "CAND_0335",
+        "cv_family": "Data Engineering",
+        "jd_family": "Data Engineering",
+        "label": 1,
+        "final_score": 0.7333,
+        "sem_score": 0.1813,
+        "skill_score": 0.7333,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 4,
+        "candidate_id": "CAND_0304",
+        "cv_family": "Data Engineering",
+        "jd_family": "Data Engineering",
+        "label": 1,
+        "final_score": 0.6667,
+        "sem_score": 0.116,
+        "skill_score": 0.6667,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 5,
+        "candidate_id": "CAND_0347",
+        "cv_family": "Data Engineering",
+        "jd_family": "Data Engineering",
+        "label": 1,
+        "final_score": 0.6,
+        "sem_score": 0.1235,
+        "skill_score": 0.6,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 6,
+        "candidate_id": "CAND_0315",
+        "cv_family": "Data Engineering",
+        "jd_family": "Data Engineering",
+        "label": 1,
+        "final_score": 0.6,
+        "sem_score": 0.1679,
+        "skill_score": 0.6,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 7,
+        "candidate_id": "CAND_0355",
+        "cv_family": "Data Engineering",
+        "jd_family": "Data Engineering",
+        "label": 1,
+        "final_score": 0.6,
+        "sem_score": 0.1607,
+        "skill_score": 0.6,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 8,
+        "candidate_id": "CAND_0352",
+        "cv_family": "Data Engineering",
+        "jd_family": "Data Engineering",
+        "label": 1,
+        "final_score": 0.6,
+        "sem_score": 0.1794,
+        "skill_score": 0.6,
+        "cause": "correct_match"
+      },
+      {
+        "rank": 9,
+        "candidate_id": "CAND_0042",
+        "cv_family": "Data Science",
+        "jd_family": "Data Engineering",
+        "label": 0,
+        "final_score": 0.4667,
+        "sem_score": 0.0949,
+        "skill_score": 0.4667,
+        "cause": "C3_skill_overlap (shared cross-family skills)"
+      },
+      {
+        "rank": 10,
+        "candidate_id": "CAND_0041",
+        "cv_family": "Data Science",
+        "jd_family": "Data Engineering",
+        "label": 0,
+        "final_score": 0.4667,
+        "sem_score": 0.0733,
+        "skill_score": 0.4667,
+        "cause": "C3_skill_overlap (shared cross-family skills)"
+      }
+    ]
+  },
+  "c5_best_cfg": {
+    "lr": 0.01,
+    "reg_lambda": 0.001,
+    "epochs": 40,
+    "val_macro_f1": 1.0,
+    "val_acc": 1.0
+  },
+  "c5_diagnostics_val": {
+    "tuned": {
+      "val_acc": 1.0,
+      "val_macro_f1": 1.0,
+      "weight_norm": 0.9639744780413584
+    },
+    "lr_too_high": {
+      "val_acc": 1.0,
+      "val_macro_f1": 1.0,
+      "weight_norm": 7.08793063174581
+    },
+    "lr_too_low": {
+      "val_acc": 0.7959183673469388,
+      "val_macro_f1": 0.7240990990990992,
+      "weight_norm": 0.24371318029408942
+    },
+    "lambda_zero": {
+      "val_acc": 1.0,
+      "val_macro_f1": 1.0,
+      "weight_norm": 0.9650732038714654
+    },
+    "lambda_large": {
+      "val_acc": 0.9863945578231292,
+      "val_macro_f1": 0.9730194782848096,
+      "weight_norm": 0.3320738849720158
+    }
+  },
+  "c5_sklearn_benchmark": {
+    "scratch_svm_l2": {
+      "accuracy": 0.9982993197278912,
+      "macro_f1": 0.996544895788651,
+      "train_time_s": 0.01760054100304842,
+      "nonzero_weights": 205,
+      "total_weights": 205
+    },
+    "sklearn_linearsvc_l2": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "train_time_s": 0.0622738340171054,
+      "nonzero_weights": 205,
+      "total_weights": 205
+    },
+    "sklearn_linearsvc_l1": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "train_time_s": 0.01389820798067376,
+      "nonzero_weights": 12,
+      "total_weights": 205
+    }
+  },
+  "c6_nn_test": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "train_time_s": 0.44107520900433883,
+    "final_train_loss": 0.000908420978313578,
+    "final_val_loss": 0.000410273001762107
+  },
+  "c6_scaling_comparison": {
+    "svm_unscaled": {
+      "accuracy": 0.9846938775510204,
+      "macro_f1": 0.9697902097902098,
+      "train_time_s": 0.02612483297707513
+    },
+    "nn_unscaled": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "train_time_s": 0.3859831669833511
+    },
+    "svm_scaled": {
+      "accuracy": 0.9982993197278912,
+      "macro_f1": 0.996544895788651,
+      "train_time_s": 0.018487041001208127
+    },
+    "nn_scaled": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "train_time_s": 0.3673964579938911
+    }
+  },
+  "c7_sentiment": {
+    "split_info": {
+      "train_size": 300,
+      "test_size": 100,
+      "train_pos_rate": 0.68,
+      "test_pos_rate": 0.68,
+      "w2v_test_oov_rate": 0.0,
+      "negation_test_count": 39
+    },
+    "models": {
+      "svm_tfidf": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "neg_f1": 1.0,
+        "pos_f1": 1.0,
+        "confusion_matrix": [
+          [
+            32,
+            0
+          ],
+          [
+            0,
+            68
+          ]
+        ]
+      },
+      "nn_tfidf": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "neg_f1": 1.0,
+        "pos_f1": 1.0,
+        "confusion_matrix": [
+          [
+            32,
+            0
+          ],
+          [
+            0,
+            68
+          ]
+        ]
+      },
+      "svm_word2vec": {
+        "accuracy": 0.96,
+        "macro_f1": 0.9547715965626413,
+        "neg_f1": 0.9393939393939394,
+        "pos_f1": 0.9701492537313433,
+        "confusion_matrix": [
+          [
+            31,
+            1
+          ],
+          [
+            3,
+            65
+          ]
+        ]
+      },
+      "nn_word2vec": {
+        "accuracy": 0.99,
+        "macro_f1": 0.9884138570269957,
+        "neg_f1": 0.9841269841269841,
+        "pos_f1": 0.9927007299270073,
+        "confusion_matrix": [
+          [
+            31,
+            1
+          ],
+          [
+            0,
+            68
+          ]
+        ]
+      }
+    }
+  }
+}

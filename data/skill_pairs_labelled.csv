@@ -1,0 +1,121 @@
+skill_a,skill_b,label,category
+Python,Python3,1,version_variant
+Python,Py,1,abbreviation
+Python3,Py,1,abbreviation
+scikit-learn,sklearn,1,abbreviation
+scikit learn,sklearn,1,abbreviation
+SQL,MySQL,1,dialect_variant
+SQL,PostgreSQL,1,dialect_variant
+PostgreSQL,Postgres,1,abbreviation
+JavaScript,JS,1,abbreviation
+TypeScript,TS,1,abbreviation
+Kubernetes,K8s,1,abbreviation
+TensorFlow,TF,1,abbreviation
+TensorFlow,Tensor Flow,1,spacing_variant
+PyTorch,Py Torch,1,spacing_variant
+Machine Learning,ML,1,abbreviation
+Natural Language Processing,NLP,1,abbreviation
+Continuous Integration,CI/CD,1,related_abbrev
+Amazon Web Services,AWS,1,abbreviation
+Google Cloud Platform,GCP,1,abbreviation
+Microsoft Azure,Azure,1,short_form
+HTML5,HTML,1,version_variant
+CSS3,CSS,1,version_variant
+React,React.js,1,suffix_variant
+React.js,ReactJS,1,spacing_variant
+Node.js,NodeJS,1,spacing_variant
+Next.js,NextJS,1,spacing_variant
+Tailwind CSS,Tailwind,1,short_form
+Apache Spark,Spark,1,short_form
+Apache Airflow,Airflow,1,short_form
+PySpark,Apache Spark,1,ecosystem_variant
+GitHub Actions,Github Action,1,typo_singular
+A/B Testing,AB Testing,1,punctuation_variant
+UI/UX Design,UI UX,1,punctuation_variant
+Data Visualization,Data Visualisation,1,spelling_uk_us
+Threat Modeling,Threat Modelling,1,spelling_uk_us
+Backlog Prioritization,Backlog Prioritisation,1,spelling_uk_us
+Infrastructure as Code,IaC,1,abbreviation
+Identity and Access Management,IAM,1,abbreviation
+Security Operations Center,SOC,1,abbreviation
+Product Requirements Document,PRD,1,abbreviation
+Extract Transform Load,ETL,1,abbreviation
+Key Performance Indicators,KPIs,1,abbreviation
+Objectives and Key Results,OKRs,1,abbreviation
+NumPy,Numpy,1,case_variant
+pandas,Pandas,1,case_variant
+Matplotlib,Matplotlb,1,typo
+Terraform,Terrafom,1,typo
+Kubernetes,Kubernets,1,typo
+PostgreSQL,Postgress,1,typo
+Scrum,Scrum Master,1,role_skill_variant
+Agile,Agile Methodology,1,phrase_variant
+REST API,RESTful API,1,suffix_variant
+Unit Testing,Unit Tests,1,inflection_variant
+Penetration Testing,Pentesting,1,portmanteau
+Vulnerability Assessment,Vulnerability Scanning,1,synonym
+Incident Response,IR,1,abbreviation
+Data Warehousing,Data Warehouse,1,inflection_variant
+Data Modeling,Data Modelling,1,spelling_uk_us
+Accessibility,WCAG Accessibility,1,qualified_variant
+Spring Boot,SpringBoot,1,spacing_variant
+Java,JavaScript,0,lexical_trap
+Java,JS,0,lexical_trap
+SQL,NoSQL,0,antonym_prefix
+C,C++,0,distinct_language
+C++,C#,0,distinct_language
+R,Ruby,0,short_token_trap
+Go,Django,0,substring_trap
+Git,GitHub,0,tool_vs_platform
+React,React Native,0,distinct_framework
+TensorFlow,PyTorch,0,competing_framework
+AWS,Azure,0,competing_cloud
+GCP,AWS,0,competing_cloud
+MySQL,MongoDB,0,distinct_db
+PostgreSQL,Snowflake,0,distinct_db
+Docker,Terraform,0,distinct_tool
+Kubernetes,Jenkins,0,distinct_tool
+Prometheus,Grafana,0,distinct_tool
+Splunk,Wireshark,0,distinct_tool
+Jira,Figma,0,distinct_tool
+Tableau,Airflow,0,distinct_tool
+Scikit-learn,Statsmodels,0,distinct_lib
+pandas,PySpark,0,distinct_lib
+HTML5,TypeScript,0,distinct_tech
+CSS3,Redux,0,distinct_tech
+GraphQL,PostgreSQL,0,suffix_trap
+FastAPI,Spring Boot,0,distinct_framework
+Redis,Kafka,0,distinct_infra
+Ansible,Vault,0,distinct_tool
+OWASP,ISO 27001,0,distinct_standard
+SIEM,IAM,0,short_abbrev_trap
+SOC,SQL,0,short_abbrev_trap
+ETL,ELT,0,transposition_trap
+PRD,KPI,0,short_abbrev_trap
+OKRs,KPIs,0,distinct_concept
+Agile,DevOps,0,distinct_methodology
+Linux,Nginx,0,distinct_tech
+Bash,Python,0,distinct_language
+Scala,Java,0,distinct_language
+Jest,Pytest,0,distinct_test_fw
+Storybook,Webpack,0,distinct_tool
+BigQuery,Redshift,0,distinct_warehouse
+dbt,Airflow,0,distinct_tool
+Microservices,Monolith,0,antonym
+Cryptography,Networking,0,distinct_domain
+Firewall,Wireshark,0,distinct_tech
+User Research,A/B Testing,0,distinct_method
+Go-to-Market,Backlog Prioritization,0,distinct_pm
+Roadmapping,Wireframing,0,distinct_pm
+NumPy,SciPy,0,distinct_lib
+Keras,Matplotlib,0,distinct_lib
+NLP,SQL,0,short_abbrev_trap
+ML,AI,0,distinct_scope
+CI/CD,UI/UX,0,format_trap
+TS,TF,0,short_abbrev_trap
+Py,R,0,short_abbrev_trap
+K8s,AWS,0,short_abbrev_trap
+JS,CSS,0,distinct_tech
+Rust,Ruby,0,prefix_trap
+Dart,Spark,0,rhyme_trap
+Hadoop,Spark,0,distinct_engine

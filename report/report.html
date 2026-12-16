@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NLP Practical Assessment: Job–Candidate Matching Engine</title>
+<style>
+  @page {
+    size: A4;
+    margin: 12mm 13mm;
+  }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 9.2pt;
+    line-height: 1.36;
+    color: #1f2937;
+    margin: 0;
+    padding: 0;
+  }
+  h1 {
+    font-size: 14.5pt;
+    margin: 0 0 2px 0;
+    color: #0f172a;
+    border-bottom: 1.8px solid #1d4ed8;
+    padding-bottom: 4px;
+  }
+  .meta {
+    font-size: 8.2pt;
+    color: #475569;
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-size: 10.8pt;
+    color: #1e3a8a;
+    margin: 9px 0 3px 0;
+    border-bottom: 0.7px solid #cbd5e1;
+    padding-bottom: 1px;
+  }
+  h3 {
+    font-size: 9.6pt;
+    color: #0f172a;
+    margin: 6px 0 2px 0;
+  }
+  p {
+    margin: 0 0 4.5px 0;
+    text-align: justify;
+  }
+  ul {
+    margin: 2px 0 5px 16px;
+    padding: 0;
+  }
+  li {
+    margin-bottom: 2px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4px 0 6px 0;
+    font-size: 8.1pt;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 2.5px 5px;
+    text-align: left;
+  }
+  th {
+    background-color: #f1f5f9;
+    font-weight: 600;
+    color: #0f172a;
+  }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .eq {
+    background: #f8fafc;
+    border-left: 2.5px solid #3b82f6;
+    padding: 3.5px 7px;
+    margin: 4px 0;
+    font-family: "Courier New", monospace;
+    font-size: 8.1pt;
+    white-space: pre-wrap;
+  }
+  .fig {
+    text-align: center;
+    margin: 4px 0 6px 0;
+  }
+  .fig img {
+    max-width: 96%;
+    max-height: 155px;
+    border: 0.5px solid #e2e8f0;
+  }
+  .caption {
+    font-size: 7.8pt;
+    color: #475569;
+    margin-top: 2px;
+  }
+  .two-col {
+    display: flex;
+    gap: 10px;
+  }
+  .col {
+    flex: 1;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+  code {
+    font-family: "Courier New", monospace;
+    font-size: 8.2pt;
+    background: #f1f5f9;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Building a Job–Candidate Matching Engine: Design, Implementation &amp; Evaluation</h1>
+<div class="meta">
+  <strong>Module:</strong> Natural Language Processing (MSc Data Science &amp; AI) &nbsp;|&nbsp;
+  <strong>Seed:</strong> 42 (fully deterministic) &nbsp;|&nbsp;
+  <strong>Core Constraint:</strong> Classical NLP &amp; scratch/PyTorch models (no transformers/LLMs)
+</div>
+
+<h2>1. Business Problem</h2>
+<p>
+A mid-sized recruitment platform receives hundreds of applications per vacancy, creating a manual screening bottleneck. This project delivers an automated, explainable first-pass pipeline that: (i) matches and ranks candidate CVs against a Job Description (JD) with per-candidate skill and semantic breakdowns; (ii) classifies shortlist suitability using both a from-scratch Linear SVM and a two-layer Neural Network; and (iii) flags negative candidate experiences from post-application free-text feedback for recruiter follow-up.
+</p>
+
+<h2>2. Data &amp; Experimental Design (C1)</h2>
+<p>
+Because no real PII may be used, we constructed a reproducible synthetic corpus (<code>src/data_gen.py</code>, <code>seed=42</code>) comprising <strong>420 anonymised CVs</strong> (<code>CAND_0001</code>–<code>CAND_0420</code>) evenly distributed across <strong>7 job families</strong> (60 each: Data Science, Software Engineering, DevOps &amp; Cloud, Cybersecurity, Product Management, Data Engineering, Frontend &amp; UI/UX), <strong>7 realistic JDs</strong> (220–320 words each, one per family), <strong>400 short candidate feedback texts</strong> (68% positive, 32% negative, with explicit negations), and <strong>120 hand-labelled skill pairs</strong> (60 positive, 60 negative). To make the test bed realistic and non-trivial, 25% of CVs include cross-family skills and surface variants (e.g., <code>Python3</code>/<code>Py</code>, <code>sklearn</code>, <code>K8s</code>, <code>JS</code>).
+</p>
+<p>
+<strong>Preprocessing &amp; Split:</strong> Text is lowercased, UK/US-normalised, tokenised while preserving tech tokens (<code>c++</code>&rarr;<code>cpp</code>), stopword-filtered (keeping negations for C7), and lemmatised with a rule-based + lookup lemmatiser protecting technical nouns (<code>kubernetes</code>, <code>keras</code>, <code>pandas</code>). Structured sections (<code>SUMMARY</code>, <code>SKILLS</code>, <code>EXPERIENCE</code>, <code>EDUCATION</code>) are parsed separately. Pairing all 7 JDs with 420 CVs yields <strong>2,940 (JD, CV) pairs</strong> (14.29% positive shortlist rate). Crucially, we split <strong>by candidate</strong> (stratified 60/20/20: 252 train = 1,764 pairs, 84 val = 588 pairs, 84 test = 588 pairs) to prevent candidate leakage. Corpus vocabulary size is <strong>721</strong> tokens (mean CV length: 80.6 tokens; mean JD length: 172.6 tokens).
+</p>
+<p>
+<strong>Proxy Labelling Assumption:</strong> Shortlist labels are derived from job-family metadata (<code>jd_family == cv_family</code>). This is a noisy proxy rather than true recruiter ground truth: it ignores seniority fit, skill depth, and transferable cross-domain candidates.
+</p>
+
+<h2>3. Method per Component (C2–C7)</h2>
+
+<h3>C2 — Text Representation: TF-IDF vs. Word2Vec</h3>
+<p>
+We fit a <code>TfidfVectorizer</code> baseline (<code>max_features=4000</code>, <code>ngram_range=(1,2)</code>, <code>sublinear_tf=True</code>) strictly on training CVs + JDs. Using <code>gensim.models.Word2Vec</code> (<code>min_count=2</code>, <code>epochs=35</code>, <code>workers=1</code>), we trained 5 models varying architecture (CBOW <code>sg=0</code> vs. Skip-gram <code>sg=1</code>), dimensionality (<code>50</code> vs. <code>100</code>), and window (<code>3</code> vs. <code>5</code>). Document vectors were built via <strong>mean pooling</strong> and <strong>TF-IDF-weighted mean pooling</strong>. <strong>OOV handling:</strong> tokens absent from <code>wv</code> are skipped (CV OOV rate: <code>0.0%</code>; JD OOV rate: <code>30.3%</code> due to prose words absent from structured CVs); all-OOV documents fall back to a zero vector with epsilon-safe cosine similarity returning <code>0.0</code>. Skip-gram (<code>d=100, w=5</code>) with TF-IDF weighting was selected as the primary embedding due to stronger rare-term representations.
+</p>
+
+<h3>C3 — Skill Matching via String Similarity</h3>
+<p>
+We implemented three string-similarity measures from scratch: <strong>Levenshtein ratio</strong>, <strong>character-trigram Jaccard</strong>, and <strong>token-set ratio</strong>. Pure string metrics fail on abbreviations (<code>Python</code>/<code>Py</code>) and risk lexical traps (<code>Java</code>/<code>JavaScript</code>). Our hybrid matcher combines: (1) an explicit <code>DISJOINT_SKILL_PAIRS</code> guard (blocking <code>Java</code>/<code>JavaScript</code>, <code>SQL</code>/<code>NoSQL</code>, <code>ETL</code>/<code>ELT</code>), (2) canonical alias mapping (<code>SKILL_ALIASES</code>), (3) a short-token guard (<code>len &le; 3</code> requires exact canonical match), and (4) a weighted similarity blend (<code>0.45*Lev + 0.30*Tri + 0.25*Tok</code>) for longer strings.
+</p>
+
+<h3>C4 — Document Ranking &amp; Score Fusion</h3>
+<p>
+Candidates are ranked per JD using cosine similarity over TF-IDF or Word2Vec vectors, and fused with C3 skill-match score via <code>S_final = &alpha; * S_sem + (1 - &alpha;) * S_skill</code>. Grid search on validation <code>NDCG@10</code> and <code>MAP</code> selected <strong><code>&alpha; = 0.6</code></strong> (<code>MAP = 0.9991</code> vs. <code>0.9868</code> at <code>&alpha;=0</code>), balancing lexical/semantic context with explicit skill coverage.
+</p>
+
+<h3>C5 — Linear SVM from Scratch (Hinge Loss + L2)</h3>
+<p>
+We implemented <code>LinearSVMScratch</code> trained with mini-batch subgradient descent (<code>batch_size=64</code>, balanced sample weights <code>w_c = N / (2 N_c)</code> for the 14.3% positive class). For signed labels <code>y_i &isin; {-1, +1}</code>, the regularised objective and subgradients over active margin violations <code>M = {i &isin; B : y_i(w^T x_i + b) &lt; 1}</code> are:
+</p>
+<div class="eq">J(w, b) = (λ/2)||w||² + (1/|B|) Σ_{i∈B} s_i max(0, 1 - y_i(w^T x_i + b))
+∇_w J = λw - (1/|B|) Σ_{i∈M} s_i y_i x_i ,   ∇_b J = -(1/|B|) Σ_{i∈M} s_i y_i
+Update: w ← w - η ∇_w J ,   b ← b - η ∇_b J</div>
+<p>
+Validation tuning selected <code>&eta; = 0.01</code>, <code>&lambda; = 0.001</code>, <code>epochs = 40</code> over 205 identical features: <code>[jd_w2v(100), cv_w2v(100), tfidf_cos, w2v_cos, skill_match, exact_match, years_norm]</code>.
+</p>
+
+<h3>C6 — Two-Layer Neural Network &amp; Gradient Derivation</h3>
+<p>
+Using the same 205 standardised features, we trained a PyTorch MLP (<code>205 &rarr; 64 (ReLU, dropout=0.2) &rarr; 1</code>) with weighted <code>BCEWithLogitsLoss</code> (<code>pos_weight = 6.0</code>) and Adam (<code>lr=1e-3</code>, <code>weight_decay=1e-4</code>, 45 epochs). For a single example <code>(x, y)</code> with hidden pre-activation <code>z^(1) = W^(1)x + b^(1)</code>, <code>h = ReLU(z^(1))</code>, logit <code>z^(2) = w^(2)T h + b^(2)</code>, <code>p = &sigma;(z^(2))</code>, and BCE loss <code>L = -[y log(p) + (1-y) log(1-p)]</code>, the chain-rule gradients are:
+</p>
+<div class="eq">∂L/∂z^(2) = p - y   (from ∂L/∂p · ∂p/∂z^(2) = (p - y)/(p(1-p)) · p(1-p))
+∂L/∂w^(2) = (∂L/∂z^(2)) h ,   ∂L/∂b^(2) = ∂L/∂z^(2)
+∂L/∂h = (∂L/∂z^(2)) w^(2) ,   ∂L/∂z^(1) = ∂L/∂h ⊙ 1[z^(1) > 0]
+∂L/∂W^(1) = (∂L/∂z^(1)) x^T ,   ∂L/∂b^(1) = ∂L/∂z^(1)</div>
+
+<h3>C7 — Sentiment Analysis of Candidate Feedback</h3>
+<p>
+We evaluated our C5 SVM and C6 MLP on the 400 feedback texts (75/25 stratified split: 300 train, 100 test; 68% positive) under two feature sets: (i) TF-IDF <code>(1,2)</code>-grams with <code>keep_negations=True</code>, and (ii) 50-d Skip-gram Word2Vec trained on the sentiment training split with mean pooling.
+</p>
+
+<h2>4. Experimental Results</h2>
+
+<div class="two-col">
+  <div class="col">
+    <table>
+      <caption><strong>Table 1: C2 Nearest Neighbours (<code>sg_d100_w5</code>)</strong></caption>
+      <tr><th>Probe</th><th>Top-5 Neighbours (Cosine)</th></tr>
+      <tr><td><code>python</code></td><td>docker (.718), aws (.709), postgresql (.686), python3 (.679), att (.670)</td></tr>
+      <tr><td><code>sql</code></td><td>mysql (.616), postgresql (.586), query (.553), python3 (.531), agile (.531)</td></tr>
+      <tr><td><code>kubernetes</code></td><td>cluster (.708), auto-scal (.665), manage (.633), go (.633), cd (.624)</td></tr>
+      <tr><td><code>agile</code></td><td>research (.946), prioritization (.940), prd (.933), scrum (.914), kpis (.899)</td></tr>
+    </table>
+  </div>
+  <div class="col">
+    <table>
+      <caption><strong>Table 2: C3 Skill Matcher (120 Pairs)</strong></caption>
+      <tr><th>Method</th><th class="num">Prec</th><th class="num">Rec</th><th class="num">F1</th></tr>
+      <tr><td>Levenshtein (&ge;0.72)</td><td class="num">1.000</td><td class="num">0.433</td><td class="num">0.605</td></tr>
+      <tr><td>Trigram Jaccard (&ge;0.45)</td><td class="num">1.000</td><td class="num">0.417</td><td class="num">0.588</td></tr>
+      <tr><td>Token-Set (&ge;0.70)</td><td class="num">0.938</td><td class="num">0.250</td><td class="num">0.395</td></tr>
+      <tr><td><strong>Hybrid Canonical</strong></td><td class="num"><strong>1.000</strong></td><td class="num"><strong>1.000</strong></td><td class="num"><strong>1.000</strong></td></tr>
+    </table>
+  </div>
+</div>
+
+<table>
+  <caption><strong>Table 3: C4 Test-Set Document Ranking Comparison (84 unseen candidates &times; 7 JDs)</strong></caption>
+  <tr><th>Configuration</th><th class="num">P@5</th><th class="num">P@10</th><th class="num">R@5</th><th class="num">R@10</th><th class="num">MAP</th><th class="num">NDCG@10</th><th class="num">MRR</th></tr>
+  <tr><td>TF-IDF only</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">0.4167</td><td class="num">0.8333</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">1.0000</td></tr>
+  <tr><td>Word2Vec (<code>sg_d100_w5</code>, mean)</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">0.4167</td><td class="num">0.8333</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">1.0000</td></tr>
+  <tr><td>Word2Vec (<code>sg_d100_w5</code>, TF-IDF wt)</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">0.4167</td><td class="num">0.8333</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">1.0000</td></tr>
+  <tr><td>Skill-match only (C3)</td><td class="num">1.0000</td><td class="num">0.9714</td><td class="num">0.4167</td><td class="num">0.8095</td><td class="num">0.9833</td><td class="num">0.9814</td><td class="num">1.0000</td></tr>
+  <tr><td><strong>Fused (<code>&alpha;=0.6</code> TF-IDF + Skill)</strong></td><td class="num"><strong>1.0000</strong></td><td class="num"><strong>1.0000</strong></td><td class="num"><strong>0.4167</strong></td><td class="num"><strong>0.8333</strong></td><td class="num"><strong>0.9967</strong></td><td class="num"><strong>1.0000</strong></td><td class="num"><strong>1.0000</strong></td></tr>
+</table>
+
+
+
+<div class="two-col">
+  <div class="col">
+    <table>
+      <caption><strong>Table 4: C5 &amp; C6 Shortlist Classification (Test Set)</strong></caption>
+      <tr><th>Model</th><th class="num">Acc</th><th class="num">Macro-F1</th><th class="num">Time(s)</th><th class="num">Nonzero W</th></tr>
+      <tr><td>Scratch SVM (L2, scaled)</td><td class="num">0.9983</td><td class="num">0.9965</td><td class="num">0.018</td><td class="num">205/205</td></tr>
+      <tr><td>Scratch SVM (L2, unscaled)</td><td class="num">0.9847</td><td class="num">0.9698</td><td class="num">0.020</td><td class="num">205/205</td></tr>
+      <tr><td><code>LinearSVC</code> (L2, scaled)</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">0.065</td><td class="num">205/205</td></tr>
+      <tr><td><code>LinearSVC</code> (L1, scaled)</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">0.013</td><td class="num">12/205</td></tr>
+      <tr><td>2-Layer MLP (scaled)</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">0.351</td><td class="num">N/A</td></tr>
+      <tr><td>2-Layer MLP (unscaled)</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">0.354</td><td class="num">N/A</td></tr>
+    </table>
+  </div>
+  <div class="col">
+    <table>
+      <caption><strong>Table 5: C7 Sentiment Analysis (100 Test Texts)</strong></caption>
+      <tr><th>Model + Features</th><th class="num">Acc</th><th class="num">Macro-F1</th><th class="num">Neg-F1</th></tr>
+      <tr><td>Scratch SVM + TF-IDF (1-2g)</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">1.000</td></tr>
+      <tr><td>2-Layer MLP + TF-IDF (1-2g)</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">1.000</td></tr>
+      <tr><td>Scratch SVM + Word2Vec</td><td class="num">0.960</td><td class="num">0.955</td><td class="num">0.939</td></tr>
+      <tr><td>2-Layer MLP + Word2Vec</td><td class="num">0.990</td><td class="num">0.988</td><td class="num">0.984</td></tr>
+    </table>
+  </div>
+</div>
+
+
+
+<p>
+<strong>SVM Diagnostics &amp; SVM vs. NN:</strong> On validation, <code>lr=2.5</code> caused weight explosion (<code>||w||=7.09</code>); <code>lr=1e-4</code> severely underfit (<code>macro-F1=0.724</code>, <code>||w||=0.24</code>); <code>&lambda;=5.0</code> over-regularised (<code>macro-F1=0.973</code>, <code>||w||=0.33</code>). L1 <code>LinearSVC</code> achieved sparse feature selection (<strong>12/205</strong> nonzero weights vs. 205/205 for L2). Scratch SVM is ~20&times; faster than the MLP (<code>0.018s</code> vs. <code>0.351s</code>) but is sensitive to feature scaling (<code>0.9698 &rarr; 0.9965</code>), whereas Adam-trained MLP is scale-invariant (<code>1.000</code> both) and captures non-linear interactions between <code>jd_w2v</code> and <code>cv_w2v</code>. SVM is preferable for small, linearly separable tabular/TF-IDF data and rapid iteration; MLP is better when non-linear embedding interactions matter.
+</p>
+
+
+
+<h2>5. Error Analysis</h2>
+<ul>
+  <li><strong>C2 Word2Vec Sanity Checks:</strong> <code>python</code>'s neighbours include <code>docker</code> (0.718) and <code>aws</code> (0.709) alongside <code>python3</code> (0.679). This shows distributional co-occurrence in CVs captures <em>ecosystem relatedness</em> rather than strict synonymy, and explains why Word2Vec alone cannot distinguish <code>Java</code> from <code>JavaScript</code> without C3 guards.</li>
+  <li><strong>C3 Skill Matching Failure Cases:</strong> Pure Levenshtein missed 34/60 positive pairs (recall 0.433), notably: (1) <code>Python</code> vs. <code>Py</code> (length asymmetry); (2) <code>scikit-learn</code> vs. <code>sklearn</code> (consonant-skeleton abbreviation); (3) <code>SQL</code> vs. <code>MySQL</code> (prefix dialect). Conversely, lowering thresholds causes false positives on lexical traps like <code>Java</code> vs. <code>JavaScript</code> or <code>ETL</code> vs. <code>ELT</code>.</li>
+  <li><strong>C4 Top-10 Ranking Error Analysis (<code>JD_01</code> &amp; <code>JD_06</code>):</strong> Under <code>Fused (&alpha;=0.6)</code>, all top-10 test candidates for both <code>JD_01</code> and <code>JD_06</code> were true positives (<code>P@10=1.0</code>). However, under <code>Skill-match only</code> on <code>JD_06</code> (Data Engineering), two Data Science CVs (<code>CAND_0042</code> at #9, <code>CAND_0041</code> at #10) entered the top-10 with <code>skill_score=0.4667</code> due to shared <code>Python</code>, <code>SQL</code>, <code>Apache Spark</code>, and <code>PostgreSQL</code> skills (a C3 cross-family overlap error). Fusing TF-IDF (<code>sem_score=0.095</code> and <code>0.073</code>) demoted both out of the top-10.</li>
+  <li><strong>C7 Sentiment Errors:</strong> TF-IDF bigrams achieved <code>1.000</code> macro-F1 because phrases like <code>"not bad"</code> and <code>"wasn't helpful"</code> are preserved as distinct features. Mean-pooled Word2Vec lost word-order negation cues, yielding 4 errors for SVM (<code>macro-F1=0.955</code>) and 1 false positive for MLP (<code>macro-F1=0.988</code>).</li>
+</ul>
+
+<h2>6. Limitations &amp; Reflection</h2>
+<p>
+<strong>Limitations:</strong> (1) <em>Synthetic corpus separability:</em> Our 420-CV / 400-feedback datasets, despite injected cross-family noise and negations, have cleaner structure than real noisy PDFs, inflating absolute F1/NDCG (~0.99–1.00) compared to real-world recruitment data. (2) <em>Proxy labelling:</em> Matching by job family ignores seniority mismatches (e.g., Junior vs. Senior) and transferable skills. (3) <em>Lexicon maintenance:</em> C3's <code>SKILL_ALIASES</code> requires manual curation for emerging technologies. (4) <em>Domain shift in C7:</em> Real candidate feedback contains sarcasm, typos, and domain-specific jargon absent from synthetic templates.
+</p>
+<p>
+<strong>Reflection:</strong> Building the SVM from scratch exposed how strongly subgradient convergence depends on feature scaling and step size, while the lemmatiser bug on <code>kubernetes</code> highlighted why sanity-checking intermediate representations is essential. In production, the fused TF-IDF + canonical skill-matcher offers the best accuracy-interpretability trade-off, while TF-IDF bigram SVM/MLP provides fast, reliable negative-experience flagging.
+</p>
+
+<div class="page-break"></div>
+<h2>Appendix A: Reproducibility, CLI Demo &amp; Sample Anonymised Output</h2>
+<p>
+All experiments are reproducible via <code>python3 -m src.run_all</code> (<code>seed=42</code>, deterministic <code>workers=1</code>). The CLI demo <code>python3 rank.py --jd-id JD_01 --top-k 5</code> scores unseen test candidates and outputs explainable breakdowns:
+</p>
+<div class="eq">=== Ranked Shortlist for: JD_01 - Senior Data Scientist (Data Science) (Top 5 unseen test candidates) ===
+#01 CAND_0009 [Data Science | Lead] -&gt; SHORTLIST | Fused=0.417 (Sem=0.120, Skill=0.714, NN_p=1.000, SVM_p=0.914)
+     Matched: Python, scikit-learn, pandas, SQL, PostgreSQL | Missing: NumPy, PyTorch, Statistical Modeling
+#02 CAND_0048 [Data Science | Lead] -&gt; SHORTLIST | Fused=0.395 (Sem=0.147, Skill=0.643, NN_p=1.000, SVM_p=0.910)
+     Matched: Python, scikit-learn, pandas, PyTorch, SQL | Missing: NumPy, Machine Learning, NLP
+#03 CAND_0003 [Data Science | Mid-level] -&gt; SHORTLIST | Fused=0.325 (Sem=0.150, Skill=0.500, NN_p=1.000, SVM_p=0.905)
+     Matched: pandas, SQL, PostgreSQL, Machine Learning, NLP | Missing: Python, scikit-learn, NumPy</div>
+
+<h3>Sample Anonymised Synthetic CV (<code>CAND_0001</code>)</h3>
+<div class="eq">SUMMARY: Senior Data Scientist with 7 years of experience in fintech. Focused on delivering reliable, measurable outcomes...
+SKILLS: Python, scikit-learn, pandas, NumPy, SQL, PostgreSQL, Machine Learning, NLP, Docker
+EXPERIENCE: Senior Data Scientist (7 yrs, fintech sector): developed predictive churn and propensity models...
+EDUCATION: MSc Data Science, University of Edinburgh (2018).</div>
+
+<h3>C2 Validation Downstream Comparison (All Word2Vec Variants)</h3>
+<table>
+  <tr><th>Word2Vec Config</th><th>Pooling</th><th class="num">MAP</th><th class="num">NDCG@10</th><th class="num">MRR</th><th class="num">CV OOV</th><th class="num">JD OOV</th></tr>
+  <tr><td>CBOW (d=50, w=3)</td><td>mean / tfidf</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">0.000</td><td class="num">0.303</td></tr>
+  <tr><td>CBOW (d=100, w=5)</td><td>mean / tfidf</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">0.000</td><td class="num">0.303</td></tr>
+  <tr><td>Skip-gram (d=50, w=3)</td><td>mean / tfidf</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">0.000</td><td class="num">0.303</td></tr>
+  <tr><td>Skip-gram (d=100, w=3)</td><td>mean / tfidf</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">0.000</td><td class="num">0.303</td></tr>
+  <tr><td>Skip-gram (d=100, w=5)</td><td>mean / tfidf</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">0.000</td><td class="num">0.303</td></tr>
+</table>
+
+</body>
+</html>
